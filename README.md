@@ -5,6 +5,15 @@
 
 ---
 
+## 装
+
+```sh
+dsh plugin --profile desktop add dsh-lite-memory   # 桌面版
+dsh plugin --profile web add dsh-lite-memory       # dsh web
+```
+
+装完在插件列表里能看到它，之后更新走面板按钮。
+
 ## 它是什么 / What it is
 
 给 DeepSeek Harness 的轻量记忆：全库不进常驻提示、不逐轮注入、不扫描文件。记忆只在两种时刻出现——你说「记一下」，或者这句话跟已有条目真有关（最多三条卡片：标题、摘要、前提，正文仍按需读）。
@@ -142,6 +151,27 @@ done
 ```
 
 Install from the DSH Plugin Manager (search `dsh-lite-memory`), or `npm pack` and install the resulting `.tgz` through it.
+
+## 宣传素材 / Promotional assets
+
+Lite Memory 的宣传图片、截图与演示素材统一放在 [`promo/`](promo/)，目录说明与素材清单见 [`promo/README.md`](promo/README.md)。
+
+## 多 Agent 一句话接入与共享 / Multi-agent connect
+
+仓库内置零依赖的全生态连接器 [`connect.js`](connect.js)、原生 Pi 扩展 [`pi.js`](pi.js)、通用 MCP/Hook 服务 [`mcp.js`](mcp.js) 与渐进式技能 [`SKILL.md`](SKILL.md)，原生覆盖 **DeepSeek Harness（DSH）、Pi Coding Agent（pi）、Antigravity（反重力）、WorkBuddy、CodeBuddy、Claude Code、Codex、Gemini CLI、OpenCode、Cursor、Windsurf、Kiro、Trae、Zed** 等 14 类宿主。
+
+在任意一个 Agent 里告知本仓库路径并说 **「帮我装一下 lite-memory 并连上」**，或手动运行幂等命令：
+
+```bash
+node connect.js connect detected      # 自动检测本机已装的所有 Agent 并无损接入（不覆盖已有配置）
+node connect.js connect dsh pi antigravity workbuddy   # 按需指定宿主接入
+node connect.js status                # 查看各 Agent 连接状态（含 DSH 旧副本漂移巡检）与记忆体检
+```
+
+所有接入的 Agent 按工作区选定的项目目录（`cwd`）共享同一份 `~/.dsh/lite-memory` 磁盘记忆，并遵守同一套**零污染按需触发契约**：
+
+- **默认零每轮注入、零常驻污染**：外部 Agent 默认走 **Lazy MCP（Antigravity `Lazy` / WorkBuddy `defer_loading: true`）+ 渐进式 `SKILL.md`** 按需拉取，不挂每轮自动注入钩子（需要提问前自动召回钩子可显式加 `--with-hook`）；单次召回最多 3 张卡片（项目 ≤2 + 全局 ≤1），正文按需调 `memory_read`。
+- **只做 L0 显式写入**：外部 Agent 不开放 `memory_suggest` 主动打扰，只在你说「记住 / 忘掉」时经 `.lock` 单写者锁、校验和与容量闸安全写入或归档；且强制校验工作区 `cwd`，绝不把 GUI 宿主的默认主目录误当成项目根。需要纯只读挂载可加 `--read-only`。完整协议见 [`docs/multi-agent-share.md`](docs/multi-agent-share.md)。
 
 ## 本地开发 / Local development
 
