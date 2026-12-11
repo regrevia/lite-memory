@@ -135,7 +135,7 @@ Off by default, per project only. When enabled it distills a few project rules f
 
 ## 安装 / Install
 
-Plugin Manager 里搜 `dsh-lite-memory` 直接装；或 `npm pack` 后用 Plugin Manager 安装生成的 `.tgz`。
+Plugin Manager 里搜 `dsh-lite-memory` 也能装。
 
 开发中要装本机改动，用本地路径依赖而不是改 `node_modules`：profile 的 `package.json` 里写 `"dsh-lite-memory": "file:/绝对路径/lite-memory"`，再经 Plugin Manager 重新安装。
 
@@ -150,7 +150,7 @@ done
 # 装好的包只发顶层 *.js，test/ 和 bench/ 不随包走，缺这些目录属正常
 ```
 
-Install from the DSH Plugin Manager (search `dsh-lite-memory`), or `npm pack` and install the resulting `.tgz` through it.
+Also installable from the DSH Plugin Manager (search `dsh-lite-memory`).
 
 ## 宣传素材 / Promotional assets
 
