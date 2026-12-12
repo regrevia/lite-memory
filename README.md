@@ -142,7 +142,7 @@ Plugin Manager 里搜 `dsh-lite-memory` 也能装。
 装完确认跑的是哪一份，别信目录名——`profiles/<名字>/plugins/<包名>` 是旧布局的残留，profile 的 `cordis.yml` 已经不引用它，里面可能停在几个月前的版本。以 `node_modules/<包名>` 为准，逐个文件比 md5：
 
 ```bash
-R=/Users/apple/DSH-repo/lite-memory
+R=${LITE_MEMORY_REPO:-$HOME/lite-memory}   # 本机那份源码的路径
 cd ~/.dsh/profiles/desktop/node_modules/dsh-lite-memory
 for f in $(ls *.js 2>/dev/null); do
   [ "$(md5 -q "$f")" = "$(GIT_CONFIG_COUNT=0 git -C "$R" cat-file -p "HEAD:$f" | md5 -q)" ] || echo "DIFF $f"
@@ -194,6 +194,16 @@ for f in $(git ls-files); do a=$(md5 -q "$f"); b=$(git cat-file -p "HEAD:$f" | m
 `memory_save` · `memory_suggest` · `memory_search` · `memory_read` · `memory_forget` · `memory_persona` · `memory_tune`
 
 完整触发规则见 [TRIGGERS.md](TRIGGERS.md)，内部判定契约（准入顺序、状态码、写入/更新/失败语义）见 [docs/CONVENTIONS.md](docs/CONVENTIONS.md)；性能与 UI 门禁的实测数字见 [docs/BENCH.md](docs/BENCH.md)。 / Full trigger rules: [TRIGGERS.md](TRIGGERS.md); internal decision contract: [docs/CONVENTIONS.md](docs/CONVENTIONS.md); measured performance and UI-gate evidence: [docs/BENCH.md](docs/BENCH.md).
+
+## More from the same author
+
+Other DSH plugins published here, each with its install line: <https://regrevia.com/plugins/>
+
+If what you want is the whole seeing-and-acting set at once, one install brings four of them (`envoy-dsh`, `oxrail-dsh`, `dsh-unlag`, `dsh-inner-browser-use`):
+
+```bash
+dsh plugin --profile desktop add dsh-regrevia
+```
 
 ## License
 
